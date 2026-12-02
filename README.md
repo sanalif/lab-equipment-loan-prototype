@@ -1,59 +1,45 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Lab equipment loan prototype
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+An incomplete Laravel prototype for laboratory equipment lending. The snapshot contains item and loan models, database migrations, and a transactional return handler, but not an integrated borrowing application.
 
-## About Laravel
+## Implemented fragments
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- `app/Models/Item.php` and `app/Models/Loan.php` define equipment and borrowing relationships.
+- Migrations define item stock and loans with user, item, date, return date, and status fields.
+- `LoanController` has a return handler that locks an outstanding loan inside a transaction, marks it returned, and increments item stock.
+- Root-level files contain an alternative category-aware item model, category schema/seeding fragments, authentication markup, and alternate route definitions.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Not integrated or missing
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The active `routes/web.php` references a controller without importing its namespace and targets a missing borrow method. The alternate root `web.php` is not loaded by the application bootstrap; it references an absent item controller and additional loan methods that are not implemented.
 
-## Learning Laravel
+Root-level Blade files are not in the view locations used by the alternate routes. Category files and seeders are outside Laravel's normal discovery/autoload locations. The active item model and migration do not implement the category field used by the alternate root model. The root item seeder also has a comma in its filename extension. The active database seeder does not run the root seed plan.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+A borrowing UI, working item/loan listings, complete authentication routing, and integrated category management must therefore be treated as intended functionality, not delivered features.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Declared stack
 
-## Laravel Sponsors
+PHP ^8.2, Laravel ^12.0, Blade, Eloquent, Vite ^7.0.7, and Tailwind CSS ^4.0.0 are declared. The repository includes Composer/npm lockfiles and template development tests. The example environment selects MySQL, while framework configuration has an SQLite fallback.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Installation and run status
 
-### Premium Partners
+No installation or run procedure has been verified for this snapshot. Executable setup commands are intentionally withheld from this draft. Review the requirements and known limitations first; an isolated build or preview is needed before publishing a tested procedure.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Security and validation work remaining
 
-## Contributing
+Add authentication and owner/administrator authorization to every loan mutation. The existing return handler does not authorize the caller. Implement atomic stock checks/decrements for borrowing, align handler names, and test concurrent borrowing and double returns.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+No build, migration, test suite, or application runtime was executed. Existing template tests do not demonstrate a working lending workflow.
 
-## Code of Conduct
+## Attribution and audit scope
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+This repository is published under sanalif. This README does not replace existing source, template, or third-party attribution and does not claim sole authorship of bundled assets or framework scaffolding. Preserve those notices when reusing the project. No standalone project license was found in the inspected snapshot; dependency licenses or manifest metadata alone should not be treated as a grant for all repository content.
 
-## Security Vulnerabilities
+This documentation is based on static inspection of the collected default branch only. Other branches and Git history were not scanned. Runtime behavior was not tested, and no deployment readiness is claimed.
+## Repository provenance
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Original repository: `sanalif/LabloanW14`. Preserve the original educational context, source credits, and contribution history.
 
-## License
+## Repository identity
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Current repository: `sanalif/lab-equipment-loan-prototype`. Original repository identifier: `LabloanW14`. The original coursework context and contribution history are retained.
